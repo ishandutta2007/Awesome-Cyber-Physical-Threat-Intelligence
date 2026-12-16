@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 320" width="100%" height="100%">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#060b19"/>
+      <stop offset="50%" stop-color="#0b1730"/>
+      <stop offset="100%" stop-color="#101f3d"/>
+    </linearGradient>
+
+    <radialGradient id="orbBlue" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.35"/>
+      <stop offset="100%" stop-color="#38bdf8" stop-opacity="0"/>
+    </radialGradient>
+
+    <radialGradient id="orbPurple" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#a855f7" stop-opacity="0.30"/>
+      <stop offset="100%" stop-color="#a855f7" stop-opacity="0"/>
+    </radialGradient>
+
+    <linearGradient id="accentLine" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0"/>
+      <stop offset="50%" stop-color="#38bdf8" stop-opacity="1"/>
+      <stop offset="100%" stop-color="#a855f7" stop-opacity="0"/>
+    </linearGradient>
+
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#1e293b" stroke-width="1" opacity="0.5"/>
+    </pattern>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1200" height="320" rx="16" fill="url(#bgGrad)"/>
+  <rect width="1200" height="320" rx="16" fill="url(#grid)"/>
+
+  <!-- Animated Background Orbs -->
+  <circle cx="220" cy="110" r="170" fill="url(#orbBlue)">
+    <animate attributeName="cx" values="220;260;220" dur="10s" repeatCount="indefinite"/>
+    <animate attributeName="cy" values="110;140;110" dur="8s" repeatCount="indefinite"/>
+  </circle>
+  <circle cx="980" cy="210" r="190" fill="url(#orbPurple)">
+    <animate attributeName="cx" values="980;940;980" dur="12s" repeatCount="indefinite"/>
+    <animate attributeName="cy" values="210;175;210" dur="9s" repeatCount="indefinite"/>
+  </circle>
+
+  <!-- Dynamic Radar / Threat Pulse Rings (Background) -->
+  <g transform="translate(1030, 160)" opacity="0.45">
+    <circle r="35" fill="none" stroke="#38bdf8" stroke-width="1.5">
+      <animate attributeName="r" values="20;95" dur="4s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values="0.8;0" dur="4s" repeatCount="indefinite"/>
+    </circle>
+    <circle r="35" fill="none" stroke="#a855f7" stroke-width="1.5">
+      <animate attributeName="r" values="20;95" dur="4s" begin="2s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values="0.8;0" dur="4s" begin="2s" repeatCount="indefinite"/>
+    </circle>
+    <circle r="6" fill="#38bdf8"/>
+  </g>
+
+  <!-- Animated Signal Line -->
+  <rect x="120" y="218" width="960" height="2" fill="url(#accentLine)" opacity="0.7">
+    <animate attributeName="opacity" values="0.4;0.9;0.4" dur="3.5s" repeatCount="indefinite"/>
+  </rect>
+
+  <!-- Foreground Title & Subtitle (Always on Top) -->
+  <g font-family="Segoe UI, Roboto, Helvetica, Arial, sans-serif" text-anchor="middle">
+    <text x="600" y="132" font-size="38" font-weight="800" fill="#f8fafc" letter-spacing="0.5">
+      Awesome Cyber-Physical Threat Intelligence
+    </text>
+    <text x="600" y="176" font-size="18" font-weight="500" fill="#94a3b8">
+      Curated SaaS Platforms &amp; Open-Source Projects for CTI, STIX/TAXII, OSINT &amp; GSOC Fusion
+    </text>
+    <text x="600" y="258" font-size="14" font-weight="600" fill="#38bdf8" letter-spacing="1.5">
+      THREAT INTELLIGENCE  •  ATTACK SURFACE  •  GEOSPATIAL RISK  •  IOC ENRICHMENT
+    </text>
+  </g>
+</svg>
